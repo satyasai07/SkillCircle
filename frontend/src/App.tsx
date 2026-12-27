@@ -539,58 +539,66 @@ function AppShell() {
 
       <div className="flex-1">
         <Routes>
+          {/* Home: Login first for guests, Dashboard for logged-in users */}
           <Route
             path="/"
             element={
-              <ExploreView
-                onSelectRoadmap={handleSelectRoadmap}
-                onGenerateRoadmap={async (payload) => {
-                  await handleGenerateRoadmap(payload);
-                }}
-                isGenerating={isGenerating}
-                generationError={generationError}
-                onClearError={() => setGenerationError(null)}
-                getHydratedRoadmap={getHydratedRoadmap}
-              />
+              isInitializing ? (
+                <div className="flex min-h-screen items-center justify-center">
+                  <p>Checking your session...</p>
+                </div>
+              ) : isAuthenticated ? (
+                <Navigate to="/dashboard" replace />
+              ) : (
+                <Navigate to="/login" replace />
+              )
             }
           />
 
+          {/* Protected Roadmap */}
           <Route
             path="/roadmap"
             element={
-              <RoadmapView
-                roadmap={activeRoadmap}
-                isSaved={savedRoadmapIds.has(activeRoadmap.id)}
-                onBackToExplore={() => navigate("/")}
-                onToggleSaveRoadmap={handleToggleSaveRoadmap}
-                onToggleCourseComplete={handleToggleCourseComplete}
-                onUpdateCourseNote={handleUpdateCourseNote}
-                onToggleDeliverable={handleToggleDeliverable}
-                onResetProgress={handleResetProgress}
-                bookmarkedCourseIds={bookmarkedCourseIds}
-                onToggleBookmarkCourse={handleToggleBookmarkCourse}
-                onCustomizeRoadmap={(title) => openGeneratorModal(title)}
-              />
+              <ProtectedRoute allowedRoles={["STUDENT", "ADMIN"]}>
+                <RoadmapView
+                  roadmap={activeRoadmap}
+                  isSaved={savedRoadmapIds.has(activeRoadmap.id)}
+                  onBackToExplore={() => navigate("/")}
+                  onToggleSaveRoadmap={handleToggleSaveRoadmap}
+                  onToggleCourseComplete={handleToggleCourseComplete}
+                  onUpdateCourseNote={handleUpdateCourseNote}
+                  onToggleDeliverable={handleToggleDeliverable}
+                  onResetProgress={handleResetProgress}
+                  bookmarkedCourseIds={bookmarkedCourseIds}
+                  onToggleBookmarkCourse={handleToggleBookmarkCourse}
+                  onCustomizeRoadmap={(title) => openGeneratorModal(title)}
+                />
+              </ProtectedRoute>
             }
           />
 
+          {/* Protected Resources */}
           <Route
             path="/resources"
             element={
-              <ResourcesView
-                allRoadmaps={allRoadmaps}
-                bookmarkedCourseIds={bookmarkedCourseIds}
-                onToggleBookmark={handleToggleBookmarkCourse}
-                onOpenRoadmap={handleSelectRoadmap}
-              />
+              <ProtectedRoute allowedRoles={["STUDENT", "ADMIN"]}>
+                <ResourcesView
+                  allRoadmaps={allRoadmaps}
+                  bookmarkedCourseIds={bookmarkedCourseIds}
+                  onToggleBookmark={handleToggleBookmarkCourse}
+                  onOpenRoadmap={handleSelectRoadmap}
+                />
+              </ProtectedRoute>
             }
           />
 
+          {/* Authentication pages */}
           <Route path="/login" element={<LoginPage />} />
           <Route path="/register" element={<RegisterPage />} />
           <Route path="/forgot-password" element={<ForgotPasswordPage />} />
           <Route path="/reset-password" element={<ResetPasswordPage />} />
 
+          {/* Protected Student Dashboard */}
           <Route
             path="/dashboard"
             element={
@@ -607,6 +615,7 @@ function AppShell() {
             }
           />
 
+          {/* Protected Saved Items */}
           <Route
             path="/saved"
             element={
@@ -624,6 +633,7 @@ function AppShell() {
             }
           />
 
+          {/* Protected Admin Dashboard */}
           <Route
             path="/admin"
             element={
@@ -636,6 +646,7 @@ function AppShell() {
             }
           />
 
+          {/* Unknown routes */}
           <Route
             path="*"
             element={<Navigate to="/" replace />}
