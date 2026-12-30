@@ -53,7 +53,7 @@ SkillCircle/
 ### 1. Clone the repository
 
 ```bash
-git clone https://github.com/praveenmidde18-crypto/SkillCircle.git
+git clone https://github.com/satyasai07/SkillCircle.git
 cd SkillCircle
 ```
 
