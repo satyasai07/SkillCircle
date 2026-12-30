@@ -106,7 +106,7 @@ The main objective of SkillCircle is to simplify technical learning by providing
 
 ## 👨‍💻 Author
 
-**Praveen Midde**
+**Satya Sai Kurasa**
 
 GitHub: https://github.com/praveenmidde18-crypto
 
