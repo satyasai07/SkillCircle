@@ -108,7 +108,7 @@ The main objective of SkillCircle is to simplify technical learning by providing
 
 **Satya Sai Kurasa**
 
-GitHub: https://github.com/praveenmidde18-crypto
+GitHub: https://github.com/satyasai07
 
 ---
 
